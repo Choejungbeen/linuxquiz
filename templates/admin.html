@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>🔑 관리자 대시보드</h2>
+    <p>모든 사용자 계정 및 문제 내용을 관리할 수 있습니다.</p>
+
+    <h3>👨‍💻 사용자 계정 관리</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>이름</th>
+                <th>학번</th>
+                <th>아이디</th>
+                <th>최고 점수</th>
+                <th>관리자</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.student_id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.highest_score }}</td>
+                <td>{{ "O" if user.is_admin else "X" }}</td>
+                <td>
+                    <button onclick="document.getElementById('edit-user-{{ user.id }}').style.display='block'">수정</button>
+                    <form method="POST" action="{{ url_for('manage_user', action='delete') }}" style="display: inline;" onsubmit="return confirm('정말로 사용자 {{ user.username }}을(를) 삭제하시겠습니까?');">
+                        <input type="hidden" name="id" value="{{ user.id }}">
+                        <button type="submit" style="background-color: #dc3545;">삭제</button>
+                    </form>
+                </td>
+            </tr>
+            <tr id="edit-user-{{ user.id }}" style="display:none;">
+                <td colspan="7">
+                    <form method="POST" action="{{ url_for('manage_user', action='edit') }}" style="padding: 10px; border: 1px dashed #ccc;">
+                        <h4>사용자 수정 (ID: {{ user.id }})</h4>
+                        <input type="hidden" name="id" value="{{ user.id }}">
+                        이름: <input type="text" name="name" value="{{ user.name }}" required style="width: 15%;">
+                        학번: <input type="text" name="student_id" value="{{ user.student_id }}" required style="width: 15%;">
+                        아이디: <input type="text" name="username" value="{{ user.username }}" required style="width: 15%;">
+                        새 비밀번호: <input type="password" name="password" placeholder="변경하지 않으려면 비워두세요." style="width: 20%;">
+                        <label><input type="checkbox" name="is_admin" {% if user.is_admin %}checked{% endif %}> 관리자 권한</label>
+                        <button type="submit">수정 완료</button>
+                        <button type="button" onclick="document.getElementById('edit-user-{{ user.id }}').style.display='none'">취소</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4 style="margin-top: 30px;">+ 새 사용자 추가</h4>
+    <form method="POST" action="{{ url_for('manage_user', action='add') }}" style="padding: 15px; border: 1px solid #007bff; border-radius: 5px;">
+        <label>이름: <input type="text" name="name" required style="width: 15%;"></label>
+        <label>학번: <input type="text" name="student_id" required style="width: 15%;"></label>
+        <label>아이디: <input type="text" name="username" required style="width: 15%;"></label>
+        <label>비밀번호: <input type="password" name="password" required style="width: 20%;"></label>
+        <label><input type="checkbox" name="is_admin"> 관리자 권한 부여</label>
+        <button type="submit" style="background-color: #28a745;">추가</button>
+    </form>
+
+    <hr>
+    
+    <h3>❓ 명령어 문제 관리</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>질문</th>
+                <th>정답</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for problem in problems %}
+            <tr>
+                <td>{{ problem.id }}</td>
+                <td>{{ problem.question }}</td>
+                <td>{{ problem.answer }}</td>
+                <td>
+                    <button onclick="document.getElementById('edit-problem-{{ problem.id }}').style.display='block'">수정</button>
+                    <form method="POST" action="{{ url_for('manage_problem', action='delete') }}" style="display: inline;" onsubmit="return confirm('정말로 문제 {{ problem.id }}번을 삭제하시겠습니까?');">
+                        <input type="hidden" name="id" value="{{ problem.id }}">
+                        <button type="submit" style="background-color: #dc3545;">삭제</button>
+                    </form>
+                </td>
+            </tr>
+            <tr id="edit-problem-{{ problem.id }}" style="display:none;">
+                <td colspan="4">
+                    <form method="POST" action="{{ url_for('manage_problem', action='edit') }}" style="padding: 10px; border: 1px dashed #ccc;">
+                        <h4>문제 수정 (ID: {{ problem.id }})</h4>
+                        <input type="hidden" name="id" value="{{ problem.id }}">
+                        질문: <input type="text" name="question" value="{{ problem.question }}" required style="width: 40%;">
+                        정답: <input type="text" name="answer" value="{{ problem.answer }}" required style="width: 20%;">
+                        <button type="submit">수정 완료</button>
+                        <button type="button" onclick="document.getElementById('edit-problem-{{ problem.id }}').style.display='none'">취소</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4 style="margin-top: 30px;">+ 새 문제 추가</h4>
+    <form method="POST" action="{{ url_for('manage_problem', action='add') }}" style="padding: 15px; border: 1px solid #007bff; border-radius: 5px;">
+        <label>질문: <input type="text" name="question" required style="width: 50%;"></label>
+        <label>정답: <input type="text" name="answer" required style="width: 20%;"></label>
+        <button type="submit" style="background-color: #28a745;">추가</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>📚 연습하기 (총 {{ problems|length }} 문제)</h2>
+    <p>모든 문제를 풀어보며 리눅스 명령어를 학습하세요. 정답은 마우스 **드래그(선택)** 또는 **클릭**하여 확인할 수 있습니다.</p>
+    
+    {% for problem in problems %}
+        <div class="question">
+            <h4>{{ loop.index }}. {{ problem.question }}</h4>
+            <form>
+                <label for="answer_{{ problem.id }}">명령어 입력:</label>
+                <input type="text" id="answer_{{ problem.id }}" name="answer_{{ problem.id }}" placeholder="여기에 명령어를 입력하세요." autocomplete="off">
+            </form>
+            
+            <p class="correct">
+                정답: 
+                <strong 
+                    class="hidden-answer" 
+                    id="answer-{{ problem.id }}" 
+                    onclick="this.classList.add('revealed')"
+                    title=""
+                >
+                    {{ problem.answer }}
+                </strong>
+            </p>
+        </div>
+    {% endfor %}
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{{ url_for('test') }}" class="button">시험 모드로 이동</a>
+    </div>
+{% endblock %}

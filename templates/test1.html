@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>⏱️ 시험 보기 (7문제, 10분 제한)</h2>
+    <div id="timer" style="font-size: 1.5em; color: red; font-weight: bold; margin-bottom: 20px;">남은 시간: 10:00</div>
+    
+    <form method="POST" action="{{ url_for('test') }}" id="quiz-form">
+        {% for problem in problems %}
+            <div class="question">
+                <h4>{{ loop.index }}. {{ problem.question }}</h4>
+                <label for="answer_{{ problem.id }}">명령어 입력:</label>
+                <input type="text" id="answer_{{ problem.id }}" name="answer_{{ problem.id }}" required autocomplete="off">
+            </div>
+        {% endfor %}
+        
+        <button type="submit" style="margin-top: 20px;">시험 제출</button>
+    </form>
+
+    <script>
+        // 타이머 JavaScript 로직
+        const TIME_LIMIT = 600; // 10분 = 600초
+        let timePassed = 0;
+        const timerElement = document.getElementById('timer');
+        const form = document.getElementById('quiz-form');
+
+        const timerInterval = setInterval(() => {
+            timePassed += 1;
+            const timeLeft = TIME_LIMIT - timePassed;
+            
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            timerElement.textContent = `남은 시간: ${formattedTime}`;
+
+            if (timeLeft <= 60) {
+                timerElement.style.color = 'red';
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerElement.textContent = "시간 초과!";
+                alert("시험 시간이 종료되었습니다! 점수가 기록되지 않습니다.");
+                // 시간이 초과되면 폼 제출을 막고 메인 페이지로 리다이렉트 (서버 로직이 이미 처리하므로, 여기서는 알림만)
+                // form.submit(); // 서버가 시간 초과를 감지하여 점수 등록을 막음
+                window.location.href = "{{ url_for('index') }}"; 
+            }
+        }, 1000);
+    </script>
+{% endblock %}

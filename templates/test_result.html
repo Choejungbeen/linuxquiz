@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>🎉 시험 결과</h2>
+    <p style="font-size: 1.2em; font-weight: bold;">최종 점수: <span style="color: green;">{{ score }}점</span> (7문제 중 {{ results|selectattr("is_correct", "equalto", true)|list|length }}개 정답)</p>
+    
+    <hr>
+    <h3>상세 결과 및 정답 확인</h3>
+
+    {% for result in results %}
+        <div class="question" style="border-left: 5px solid {% if result.is_correct %}#4CAF50{% else %}#f44336{% endif %};">
+            <h4>{{ loop.index }}. {{ result.question }}</h4>
+            <p>
+                <span class="{% if result.is_correct %}correct{% else %}incorrect{% endif %}">
+                    {% if result.is_correct %}✅ 정답입니다!{% else %}❌ 오답입니다.{% endif %}
+                </span>
+            </p>
+            <p>당신의 답: <strong>{{ result.user_answer }}</strong></p>
+            {% if not result.is_correct %}
+                <p class="correct">정답: <strong>{{ result.correct_answer }}</strong></p>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{{ url_for('test') }}" class="button">다시 시험 보기</a>
+        <a href="{{ url_for('ranking') }}" class="button" style="background-color: #ff9800;">랭킹 확인</a>
+    </div>
+{% endblock %}

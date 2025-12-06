@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>🏆 실시간 랭킹</h2>
+    <p>최고 점수 순으로 순위가 매겨지며, 동점일 경우 먼저 가입한 사용자(ID가 낮은 사용자)가 상위 랭크됩니다.</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>순위</th>
+                <th>이름</th>
+                <th>학번</th>
+                <th>아이디</th>
+                <th>최고 점수</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr {% if user.username == session.username %}style="background-color: #e6f7ff; font-weight: bold;"{% endif %}>
+                <td>{{ loop.index }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.student_id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.highest_score }}점</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

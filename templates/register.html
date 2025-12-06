@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>📝 회원가입</h2>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label for="name">이름:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="student_id">학번:</label>
+        <input type="text" id="student_id" name="student_id" required>
+
+        <label for="username">아이디 (로그인용):</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">비밀번호:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">가입하기</button>
+    </form>
+{% endblock %}

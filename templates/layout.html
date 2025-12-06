@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리눅스 명령어 학습 프로그램</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>리눅스 명령어 마스터</h1>
+        <nav>
+            {% if 'user_id' in session %}
+                <a href="{{ url_for('index') }}">메인</a>
+                <a href="{{ url_for('practice') }}">연습하기</a>
+                <a href="{{ url_for('test') }}">시험 보기</a>
+                <a href="{{ url_for('ranking') }}">랭킹</a>
+                {% if session['is_admin'] %}
+                    <a href="{{ url_for('admin_page') }}">관리자</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">로그아웃 ({{ session['username'] }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">로그인</a>
+                <a href="{{ url_for('register') }}">회원가입</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Linux Quiz Program</p>
+    </footer>
+</body>
+</html>

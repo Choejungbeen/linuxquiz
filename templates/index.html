@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+    
+    <div class="welcome-section">
+        <h2 style="color: #007bff;">🚀 리눅스 명령어 마스터에 오신 것을 환영합니다, {{ username }}님!</h2>
+        <p style="font-size: 1.1em; line-height: 1.6;">
+            리눅스에서 자주 사용되는 명령어들을 효과적으로 학습하고 테스트를 통하여 리눅스 명령어 숙련도를 향상시킬 수 있습니다! 또한 다른 사용자와 경쟁하여 랭킹 1등을 차지해 보세요! 
+
+        </p>
+    </div>
+
+    <h3>✨ 주요 학습 기능</h3>
+    <div class="feature-grid">
+        
+        <a href="{{ url_for('practice') }}" style="text-decoration: none; color: inherit;">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h4>명령어 연습 모드</h4>
+                <p>총 20가지 핵심 문제를 자유롭게 풀어보며 학습할 수 있습니다. 정답을 즉시 확인하여 이해도를 높이세요.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('test') }}" style="text-decoration: none; color: inherit;">
+            <div class="feature-card" style="background-color: #fff3e0;"> <div class="feature-icon">⏱️</div>
+                <h4>실전 시험 모드</h4>
+                <p>랜덤으로 출제되는 7문제를 10분 제한 시간 내에 풀고, 점수를 받아 랭킹에 등록하세요!</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('ranking') }}" style="text-decoration: none; color: inherit;">
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h4>실시간 랭킹 확인</h4>
+                <p>최고 점수를 기준으로 산정된 실시간 순위를 확인하고, 학습 동기를 부여받으세요.</p>
+            </div>
+        </a>
+        
+    </div>
+
+    {% if session['is_admin'] %}
+    <div style="margin-top: 30px; padding: 15px; border: 1px dashed #dc3545; border-radius: 5px;">
+        <p style="margin: 0;">⚠️ **관리자 알림:** 현재 관리자 계정으로 로그인되어 있습니다. <a href="{{ url_for('admin_page') }}">관리자 페이지</a>로 이동하여 계정 및 문제를 관리하세요.</p>
+    </div>
+    {% endif %}
+
+{% endblock %}
